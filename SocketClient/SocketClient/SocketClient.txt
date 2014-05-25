@@ -1,0 +1,5 @@
+MainButton,MainButton
+MainPage,Maininfo
+Client,Clientnetwork.txt
+InputEdit,InputEdit
+StaticText,StaticText

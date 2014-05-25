@@ -1,0 +1,4 @@
+2,1300,10,genButton.png,NextMask.png,ÃÊ±âÈ­,1001
+2,1300,30,genButton.png,NextMask.png,¸Ê¼Â,1002
+2,1300,50,genButton.png,NextMask.png,¸Ê¼Â,1003
+2,1300,70,genButton.png,NextMask.png,Á¾·á,1004

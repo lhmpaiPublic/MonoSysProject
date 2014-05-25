@@ -1,0 +1,2 @@
+fontsize,30
+addstyle,WS_BORDER,ES_CENTER

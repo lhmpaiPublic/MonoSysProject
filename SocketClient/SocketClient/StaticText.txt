@@ -1,0 +1,4 @@
+0,200,150,postext.png,mask_pos.png,XPOS,3001
+0,200,190,postext.png,mask_pos.png,YPOS,3002
+0,200,100,posmain_text.png,mask_posmain_text.png,±âº»ÁÂÇ¥,3003
+0,400,100,posmain_text.png,mask_posmain_text.png,Ç¥Àû°¹¼ö,3004

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html dir="rtl">
+  <head>
+    <title>Map Marker</title>
+    <meta charset="utf-8">
+    <style>
+      html, body, #map-canvas {
+        height: 100%;
+        margin: 0px;
+        padding: 0px
+      }
+    </style>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCa8RyoqCDYqlgxHfmTJGYn58zVDOJ9C-4&sensor=true"></script>
+    <script type="text/javascript">	
+		var contextPath = "<%=contextPath%>";
+	</script>
+    <script>
+	var basexpos = 36.615527;
+	var baseypos = 127.383515;
+	var map;
+
+	var tagetarray;
+
+
+function initmap(dataX, dataY)
+  {
+	var tempbasexpos= parseFloat(dataX);
+	var tempbaseypos= parseFloat(dataY);
+
+	if(tempbasexpos!=basexpos || tempbaseypos!=baseypos){
+		basexpos=tempbasexpos;
+		baseypos=tempbaseypos;
+	 var mapOptions = {
+    	scaleControl: true,
+    	center: new google.maps.LatLng(basexpos, baseypos),
+    	zoom: 14,
+    	mapTypeId: google.maps.MapTypeId.SATELLITE
+  	};
+
+  	map = new google.maps.Map(document.getElementById('map-canvas'),    mapOptions);
+
+	var latlng;
+	var myIcon;
+	var marker;
+	latlng = new google.maps.LatLng(basexpos-0.0125,baseypos);
+
+	myIcon = new google.maps.MarkerImage("rasit_marker.png", null, null, null, new google.maps.Size(50,40));
+	marker = new google.maps.Marker({
+	map: map,
+	position: latlng,
+	icon: myIcon
+	});
+
+	myIcon = new google.maps.MarkerImage("Marker_3.png", null, null, null, new google.maps.Size(300,150));
+	latlng = new google.maps.LatLng(basexpos-0.0120,baseypos+0.015);
+ 	marker = new google.maps.Marker({
+    	map: map,
+   	 position: latlng,
+    	icon: myIcon
+ 	 });
+	myIcon = new google.maps.MarkerImage("Marker_3.png", null, null, null, new google.maps.Size(300,150));
+	latlng = new google.maps.LatLng(basexpos-0.0220,baseypos-0.015);
+ 	marker = new google.maps.Marker({
+    	map: map,
+   	 position: latlng,
+    	icon: myIcon
+ 	 });
+
+	myIcon = new google.maps.MarkerImage("Marker_1.png", null, null, null, new google.maps.Size(50,40));
+	latlng = new google.maps.LatLng(basexpos-0.0160,baseypos-0.005);
+ 	marker = new google.maps.Marker({
+    	map: map,
+   	 position: latlng,
+    	icon: myIcon
+ 	 });
+
+	myIcon = new google.maps.MarkerImage("Marker_1.png", null, null, null, new google.maps.Size(50,40));
+	latlng = new google.maps.LatLng(basexpos-0.0093,baseypos+0.0120);
+ 	marker = new google.maps.Marker({
+    	map: map,
+   	 position: latlng,
+    	icon: myIcon
+ 	 });
+
+	myIcon = new google.maps.MarkerImage("Marker_2.png", null, null, null, new google.maps.Size(50,40));
+	latlng = new google.maps.LatLng(basexpos-0.0233,baseypos-0.016);
+ 	marker = new google.maps.Marker({
+    	map: map,
+   	 position: latlng,
+    	icon: myIcon
+ 	 });
+
+	myIcon = new google.maps.MarkerImage("rasit_range.png", null, null, null, new google.maps.Size(300,500));
+	latlng = new google.maps.LatLng(basexpos-0.010,baseypos+0.009);
+ 	marker = new google.maps.Marker({
+    		map: map,
+   	 	position: latlng,
+    		icon: myIcon
+ 	 });
+	}
+	deletetaget();
+  }
+
+function settaget(dataX, dataY)
+  {
+	var latlng;
+	var myIcon;
+	var marker;
+	var dataXf = parseFloat(dataX)+basexpos;
+	var dataYf = parseFloat(dataY)+baseypos;
+
+	latlng = new google.maps.LatLng(dataXf,dataYf);
+
+	myIcon = new google.maps.MarkerImage("enermy.png", null, null, null, new google.maps.Size(30,20));
+	marker = new google.maps.Marker({
+	map: map,
+	position: latlng,
+	icon: myIcon
+	});
+	tagetarray.push(marker);
+	window.external.googlemapevent(dataXf,dataYf);	
+  }
+function deletetaget()
+  {
+	if (tagetarray) {
+    		for (i in tagetarray) {
+      			tagetarray[i].setMap(null);
+    		}
+    		tagetarray.length = 0;
+  	}
+  }
+
+function Googlemapeventfunc()
+	{
+		window.external.googlemapevent("aaa",1234);	
+	}
+
+function initialize() {
+	tagetarray=new Array(20);
+  var mapOptions = {
+    scaleControl: true,
+    center: new google.maps.LatLng(basexpos, baseypos),
+    zoom: 14,
+    mapTypeId: google.maps.MapTypeId.SATELLITE
+  };
+
+  map = new google.maps.Map(document.getElementById('map-canvas'),    mapOptions);
+ }
+
+google.maps.event.addDomListener(window, 'load', initialize);
+
+
+    </script>
+  </head>
+  <body>
+    <div id="map-canvas"></div>
+  </body>
+</html>

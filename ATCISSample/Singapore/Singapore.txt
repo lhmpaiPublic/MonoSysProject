@@ -1,0 +1,6 @@
+MainButton,MainButton
+htmlPage,htmlinfo
+MainPage,Maininfo
+Server,Servernetwork.txt
+InputEdit,InputEdit
+StaticText,StaticText

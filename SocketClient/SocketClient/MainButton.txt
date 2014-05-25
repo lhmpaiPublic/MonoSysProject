@@ -1,0 +1,8 @@
+2,1050,20,genButton.png,NextMask.png,전송1,1001
+2,1050,40,genButton.png,NextMask.png,전송2,1002
+2,1050,60,genButton.png,NextMask.png,종료,1003
+1,200,250,tlbut.png,mmmask.png,1011
+1,420,250,trbut.png,mmmask.png,1012
+1,200,470,blbut.png,mmmask.png,1013
+1,420,470,brbut.png,mmmask.png,1014
+2,310,360,ccbut.png,mmmask.png,전송,1015

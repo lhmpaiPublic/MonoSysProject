@@ -1,0 +1,5 @@
+0,1100,68,postext.png,mask_pos.png,XPOS,3001
+0,1100,110,postext.png,mask_pos.png,YPOS,3002
+0,1100,20,posmain_text.png,mask_posmain_text.png,기본좌표,3003
+0,1100,156,posmain_text.png,mask_posmain_text.png,수신표적갯수,3004
+1,0,0,title_text.png,mask_title.png,ATCIS,font.txt,3005

@@ -1,0 +1,2 @@
+fontsize,40
+face,±Ã¼­Ã¼

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html dir="rtl">
+  <head>
+    <title>Map Marker</title>
+    <meta charset="utf-8">
+    <style>
+      html, body, #map-canvas {
+        height: 100%;
+        margin: 0px;
+        padding: 0px
+      }
+    </style>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCa8RyoqCDYqlgxHfmTJGYn58zVDOJ9C-4&sensor=true"></script>
+    <script type="text/javascript">	
+		var contextPath = "<%=contextPath%>";
+	</script>
+    <script>
+	var map;
+	var marker2=null;
+	var Maker2X;
+	var Maker2Y;
+	var marker1=null;
+	var Maker1X=36.618034;
+	var Maker1Y=127.384032;
+
+function complete(dataX, dataY)
+	{
+		Maker2X= parseFloat(dataX);
+		Maker2Y= parseFloat(dataY);
+		var latlng;
+		var myIcon;
+		latlng = new google.maps.LatLng(Maker2X,Maker2Y);
+
+				myIcon = new google.maps.MarkerImage("Marker_1.png", null, null, null, new google.maps.Size(30,20));
+				marker2 = new google.maps.Marker({
+	    			map: map,
+	   			 position: latlng,
+	    			icon: myIcon
+	  			});
+	}
+
+function movemarker(data)
+  {
+		var posin = parseFloat(data);
+		var myLatlng = new google.maps.LatLng(Maker2X+posin,Maker2Y);
+    		marker2.setPosition(myLatlng);
+
+		var myLatlng1 = new google.maps.LatLng(Maker1X+posin,Maker1Y);
+    		marker1.setPosition(myLatlng1);
+  }
+function Googlemapeventfunc()
+	{
+		window.external.googlemapevent("aaa",1234);	
+	}
+
+function initialize() {
+  var mapOptions = {
+    scaleControl: true,
+    center: new google.maps.LatLng(36.615527631349245, 127.383515625),
+    zoom: 14,
+    mapTypeId: google.maps.MapTypeId.SATELLITE
+  };
+
+  map = new google.maps.Map(document.getElementById('map-canvas'),    mapOptions);
+ var myIcon = new google.maps.MarkerImage("Marker_3.png", null, null, null, new google.maps.Size(500,200));
+  var marker = new google.maps.Marker({
+    map: map,
+    position: map.getCenter(),
+    icon: myIcon
+  });
+  var latlng = new google.maps.LatLng(Maker1X,Maker1Y); 
+  marker1 = new google.maps.Marker({
+	    map: map,
+	    position: latlng
+	  });
+  var marker = new google.maps.Marker({
+	    map: map,
+	    position: map.getCenter(),
+	    icon: myIcon
+	  });
+  var infowindow = new google.maps.InfoWindow();
+  infowindow.setContent('<b>유니코드</b>');
+  google.maps.event.addListener(marker, 'click', function() {
+      infowindow.open(map, marker);
+	
+  });
+  google.maps.event.addListener(marker1, 'click', function() {
+      infowindow.open(map, marker1);
+  });
+  google.maps.event.addListener(map, 'center_changed', function() {
+	    // 3 seconds after the center of the map has changed, pan back to the
+	    // marker.
+	    window.setTimeout(function() {
+	      map.panTo(marker.getPosition());
+	    }, 3000);
+	  });
+
+	  google.maps.event.addListener(marker, 'click', function() {
+	    map.setZoom(8);
+	    map.setCenter(marker.getPosition());
+		
+
+	  });
+}
+
+google.maps.event.addDomListener(window, 'load', initialize);
+
+
+    </script>
+  </head>
+  <body>
+    <div id="map-canvas"></div>
+  </body>
+</html>

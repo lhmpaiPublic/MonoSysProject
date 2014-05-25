@@ -1,0 +1,2 @@
+width,0,80,1028,800
+htmlfile,GoogleTest.html

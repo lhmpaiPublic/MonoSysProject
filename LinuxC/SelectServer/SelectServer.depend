@@ -1,0 +1,25 @@
+# depslib dependency file v1.0
+1400060736 source:/home/lhm/Project_Program/LinuxC/LinuxC/SelectServer/main.cpp
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<unistd.h>
+	<arpa/inet.h>
+	<sys/socket.h>
+	<sys/time.h>
+	<sys/select.h>
+	<iostream>
+
+1400137681 source:/home/lhm/Develop/GCCProject/SelectServer/main.cpp
+	<stdio.h>
+	<stdlib.h>
+	<string.h>
+	<unistd.h>
+	<arpa/inet.h>
+	<sys/socket.h>
+	<sys/time.h>
+	<sys/select.h>
+	<pthread.h>
+	<poll.h>
+	<iostream>
+
